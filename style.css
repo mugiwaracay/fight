@@ -1,10 +1,9 @@
-:root{--bg:#f1eee5;--ink:#1c1b19;--muted:#6d695d;--acc:#cf4a2c;--hit:#e0a800;--b:66px}
-@media (prefers-color-scheme:dark){:root{--bg:#191b20;--ink:#ecebe5;--muted:#979790;--acc:#ff6a4a}}
+:root{--bg:#100c18;--ink:#e9e4d4;--muted:#6b6480;--acc:#d23a3a;--hit:#f2c230;--b:66px}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
-body{background:var(--bg);color:var(--ink);font-family:system-ui,sans-serif;display:flex;flex-direction:column;height:100dvh;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+body{background:var(--bg);color:var(--ink);font-family:ui-monospace,"Courier New",monospace;display:flex;flex-direction:column;height:100dvh;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
 #stage{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center}
-canvas{display:block;border-block:3px solid var(--ink);background:var(--bg)}
+canvas{display:block;image-rendering:pixelated;image-rendering:crisp-edges;image-rendering:pixelated;border-block:3px solid var(--ink);background:var(--bg)}
 #gear{position:absolute;top:6px;right:6px;width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);background:var(--bg);color:var(--ink);font-size:20px}
 #pad{display:flex;justify-content:space-between;align-items:flex-end;padding:8px 14px calc(10px + env(safe-area-inset-bottom));gap:12px}
 #pad.swap{flex-direction:row-reverse}
@@ -14,6 +13,7 @@ canvas{display:block;border-block:3px solid var(--ink);background:var(--bg)}
 #pad button{height:var(--b);border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:50%;font:600 calc(var(--b)*.22)/1.1 system-ui,sans-serif;padding:0;touch-action:none}
 #pad button.on{background:var(--ink);color:var(--bg);transform:scale(.94)}
 #pad .main{background:var(--acc);border-color:var(--acc);color:#fff}
+#pad button,.chip,#gear{font-family:inherit}
 #pad .main.on{background:var(--ink);border-color:var(--ink)}
 @media (orientation:landscape) and (max-height:520px){
   #pad{position:fixed;left:0;right:0;bottom:0;pointer-events:none;padding-bottom:calc(6px + env(safe-area-inset-bottom))}
